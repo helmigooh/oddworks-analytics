@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import ProductNavigation from "@/components/ProductNavigation"
 import { fitnessMembers } from "@/data/fitness-members"
 import {
   assessRoutine,
@@ -131,15 +132,11 @@ export default function BehaviourOverview() {
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-7xl px-6 py-10">
 
+        <ProductNavigation active="behaviour" />
+
+
         <header className="mb-10">
-          <div className="mb-5">
-            <Link
-              href="/"
-              className="text-sm text-slate-500 underline underline-offset-4 hover:text-slate-900"
-            >
-              ← Customer Health Copilot
-            </Link>
-          </div>
+
 
           <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
             Oddworks Analytics · Behaviour Insights

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import ProductNavigation from "@/components/ProductNavigation"
 import MemberAnalysis from "@/components/MemberAnalysis"
 import { notFound } from "next/navigation"
 import { fitnessMembers } from "@/data/fitness-members"
@@ -66,6 +67,9 @@ export default async function MemberDetail({
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-5xl px-6 py-10">
 
+        <ProductNavigation active="behaviour" />
+
+
         <Link
           href="/behaviour"
           className="text-sm text-slate-500 underline underline-offset-4 hover:text-slate-900"
@@ -95,6 +99,16 @@ export default async function MemberDetail({
           <p className="mt-3 text-sm text-slate-600">
             {member.club} · Joined {member.startDate}
           </p>
+
+          <div className="mt-4">
+            <Link
+              href={`/experimentation?kind=b2c&id=${member.id}`}
+              className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-medium text-indigo-800 transition hover:bg-indigo-100"
+            >
+              <span aria-hidden="true">↗</span>
+              Explore Experiment Opportunity
+            </Link>
+          </div>
         </header>
 
         {/* Three months and overall change */}
@@ -281,7 +295,7 @@ export default async function MemberDetail({
 
           <div className="rounded-xl border border-slate-200 bg-white p-6">
             <h2 className="font-semibold">
-              What we don't know
+              What we don&apos;t know
             </h2>
 
             <p className="mt-4 text-sm leading-6 text-slate-700">

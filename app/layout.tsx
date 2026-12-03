@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Oddworks Analytics – Customer Health Copilot",
   description:
     "AI-assisted customer health analysis for renewal-risk decision support.",

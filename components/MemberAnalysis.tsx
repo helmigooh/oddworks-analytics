@@ -181,7 +181,7 @@ export default function MemberAnalysis({
 
       {!analysis && !isLoading && !error && (
         <div className="mt-6 rounded-lg bg-slate-50 p-4 text-[15px] leading-7 text-slate-600">
-          Run the analysis to interpret this member's
+          Run the analysis to interpret this member&apos;s
           existing behavioural signals.
         </div>
       )}

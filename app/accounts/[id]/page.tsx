@@ -1,4 +1,5 @@
 import Link from "next/link"
+import ProductNavigation from "@/components/ProductNavigation"
 import { notFound } from "next/navigation"
 import accounts from "@/data/accounts.json"
 import AccountAnalysis from "@/components/AccountAnalysis"
@@ -92,6 +93,9 @@ export default async function AccountPage({
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-5xl px-6 py-10">
+
+        <ProductNavigation active="health" />
+
         {/* Navigation */}
         <Link
           href="/"
@@ -123,6 +127,16 @@ export default async function AccountPage({
           <p className="mt-2 text-sm text-slate-500">
             Account health overview and current renewal signals.
           </p>
+
+          <div className="mt-4">
+            <Link
+              href={`/experimentation?kind=b2b&id=${account.id}`}
+              className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-medium text-indigo-800 transition hover:bg-indigo-100"
+            >
+              <span aria-hidden="true">↗</span>
+              Explore Experiment Opportunity
+            </Link>
+          </div>
         </header>
 
         {/* Top-level account metrics */}

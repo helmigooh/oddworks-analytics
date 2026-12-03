@@ -1,5 +1,138 @@
 # Oddworks Analytics
 
+
+## V1.3 - Experimentation Intelligence
+
+**Release date:** December 2026
+
+**Product evolution:** From customer signals to structured evaluation proposals.
+
+Oddworks Analytics V1.3 extends the existing Customer Health
+Copilot and Behaviour Insights use cases with an AI-assisted
+experimentation and evaluation workspace.
+
+The objective is to bridge the gap between identifying customer
+signals, understanding potential opportunities, designing
+appropriate evaluations and supporting human decisions.
+
+### Product capabilities
+
+- B2B SaaS customer health and B2C fitness behaviour use cases.
+- Contextual entry points from account and member detail pages.
+- Deterministic evidence derived from existing synthetic datasets.
+- AI-recommended or human-preferred evaluation approaches.
+- Structured proposals containing hypotheses, target audiences,
+  eligibility criteria, evaluation designs, metrics, guardrails
+  and decision criteria.
+- Context-sensitive presentation of evaluation proposals.
+- Semantic colours, icons and highlighted evidence.
+- Human review with acceptance, revision and rejection states.
+- Reviewer notes and contextual next-step guidance.
+- Customer selection memory within the workspace session.
+- Consistent navigation across all three product areas.
+
+### Evaluation approaches
+
+| Approach | Purpose |
+| --- | --- |
+| Research | Explore uncertain causes, needs and barriers. |
+| Monitoring | Continue observation when intervention is not justified. |
+| Pilot | Evaluate feasibility and acceptability before scaling. |
+| Controlled Experiment | Design a conditional evaluation of intervention effects. |
+
+The selected approach is a preference, not an approval.
+Evidence, feasibility and methodological guardrails take priority.
+
+### Product architecture
+
+    Customer Signals
+          |
+    Rules-Based Assessment
+          |
+    Evidence and Context
+          |
+    AI-Assisted Evaluation Proposal
+          |
+    Human Review and Decision
+
+Rules establish the assessment.
+AI supports interpretation and proposal generation.
+Humans make the decisions.
+
+### Technical implementation
+
+- Next.js 16.5.0 with App Router and Cache Components.
+- React 19.3.0 and TypeScript.
+- Tailwind CSS.
+- OpenAI Responses API with structured JSON Schema output.
+- Server-side source validation and proposal validation.
+- Static and partially prerendered pages.
+- On-demand AI generation through server-side API endpoints.
+
+New application modules:
+
+- `lib/experimentation.ts`
+- `app/api/experimentation/generate/route.ts`
+- `app/experimentation/page.tsx`
+- `components/ExperimentationWorkspace.tsx`
+- `components/ProductNavigation.tsx`
+
+### AI and methodological guardrails
+
+- Observations remain separate from assumptions.
+- Existing rules-based classifications are not overridden by AI.
+- Behavioural signals do not establish causes or predict churn.
+- Stable members are not default control groups for declining members.
+- Eligibility must be defined using pre-intervention observations.
+- Sample availability, statistical power and effect sizes are not invented.
+- Necessary customer support must never be withheld.
+- Research and monitoring are valid alternatives to intervention.
+- All proposals require human validation before further planning.
+
+### Quality assurance
+
+Manual functional testing covered:
+
+- B2B accounts across high, medium and low risk classifications.
+- B2C members across stable, declining and at-risk classifications.
+- All four evaluation approaches.
+- Automatic recommendation and preferred evaluation selection.
+- Human review states and reviewer notes.
+- Navigation and contextual record selection.
+- Regression testing of the existing V1.0 and V1.2 AI analyses.
+
+Technical checks:
+
+- ESLint: passed.
+- TypeScript: passed.
+- Production build: passed.
+- Static page generation: 119/119.
+- Full and production npm security audits: zero reported vulnerabilities
+  at the time of the release checks.
+
+### Known limitations
+
+- All customer and member records are synthetic.
+- Classification thresholds are illustrative, not validated.
+- AI-generated recommendations may vary between requests.
+- Manual testing does not establish general model reliability.
+- Experiment proposals do not establish statistical feasibility.
+- No experiments or interventions have been executed.
+- Review decisions and notes are session-based and not persisted.
+- The prototype does not provide production-grade workflow governance
+  or comprehensive automated test coverage.
+
+### Scope
+
+V1.3 is a functional product and decision-support prototype,
+not an automated experimentation platform.
+
+External workflow automation, persistent experiment management,
+real customer data integration and automated intervention execution
+are outside the scope of this version.
+
+
+
 **AI-assisted Customer Health & Behaviour Insights**
 
 Oddworks Analytics is a functional, publicly accessible prototype exploring how behavioural signals, transparent rules and AI-assisted interpretation can support better customer and product decisions.

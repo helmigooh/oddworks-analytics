@@ -1,4 +1,5 @@
 import Link from "next/link"
+import ProductNavigation from "@/components/ProductNavigation"
 import accounts from "@/data/accounts.json"
 import {
   calculateHealthScore,
@@ -86,8 +87,11 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-7xl px-6 py-10">
+
+        <ProductNavigation active="health" />
+
         {/* Product header */}
-        <header className="mb-10 grid gap-8 md:grid-cols-2 md:gap-12">
+        <header className="mb-8">
 
           <div>
             <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
@@ -103,29 +107,7 @@ export default function Home() {
             </p>
           </div>
 
-          <Link
-            href="/behaviour"
-            className="group block w-full max-w-md md:justify-self-end"
-          >
-            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-slate-500">
-              Fitness · Customer Insights
-            </p>
 
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900 transition-colors group-hover:text-slate-600">
-              Behaviour Insights
-              <span
-                aria-hidden="true"
-                className="ml-2 inline-block transition-transform group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </h2>
-
-            <p className="mt-2 text-sm leading-6 text-slate-600">
-              Explore how training behaviour changes during the first
-              90 days of membership.
-            </p>
-          </Link>
 
         </header>
 
